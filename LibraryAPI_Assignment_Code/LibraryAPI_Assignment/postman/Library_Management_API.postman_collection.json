@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "Library Management API - Assignment Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "bookId",
+      "value": "PASTE_BOOK_ID_HERE"
+    },
+    {
+      "key": "issueId",
+      "value": "PASTE_ISSUE_ID_HERE"
+    }
+  ],
+  "item": [
+    {
+      "name": "Module 1 - Book Management",
+      "item": [
+        {
+          "name": "POST Add book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Wings of Fire\",\"author\":\"A. P. J. Abdul Kalam\",\"copies\":3}"
+            },
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "GET All books",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "GET One book",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/books/{{bookId}}"
+          }
+        },
+        {
+          "name": "PUT Update book",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Wings of Fire Updated\",\"author\":\"A. P. J. Abdul Kalam\",\"copies\":4}"
+            },
+            "url": "{{baseUrl}}/api/books/{{bookId}}"
+          }
+        },
+        {
+          "name": "DELETE Book",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/books/{{bookId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 2 - Issue and Return",
+      "item": [
+        {
+          "name": "POST Issue book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentName\":\"Rahul\",\"bookId\":\"{{bookId}}\"}"
+            },
+            "url": "{{baseUrl}}/api/issues"
+          }
+        },
+        {
+          "name": "GET All issues with book details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/issues"
+          }
+        },
+        {
+          "name": "PUT Return book",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/issues/{{issueId}}/return"
+          }
+        }
+      ]
+    }
+  ]
+}
